@@ -12,7 +12,7 @@ from pypdf import PdfReader
 from scapy.all import PcapReader, IP, IPv6, TCP, UDP, DNS, DNSQR
 from llm import explain_answer
 
-st.set_page_config(page_title="AI-SOC Threat Analyzer", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="AI SOC Threat Analyzer", page_icon="🛡️", layout="wide")
 
 st.markdown("""
 <style>
@@ -91,9 +91,7 @@ hr { border-color:var(--border); }
   border:1px solid var(--border); border-radius:17px; padding:20px 22px; margin:8px 0 18px;
 }
 .pill { display:inline-block; padding:6px 11px; border-radius:30px; background:rgba(86,214,194,.12); color:#8ce9dc; border:1px solid rgba(86,214,194,.25); font-size:12px; font-weight:700; }
-</style>
 
-/* Sidebar removed */
 [data-testid="stSidebar"],
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="collapsedControl"] {
@@ -152,6 +150,31 @@ div[data-testid="stFileUploader"] span {
     color: #c8ddf4 !important;
 }
 
+/* Force every upload surface to use the dark-blue theme */
+[data-testid="stFileUploader"],
+[data-testid="stFileUploader"] > section,
+[data-testid="stFileUploader"] section,
+[data-testid="stFileUploaderDropzone"],
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"],
+[data-testid="stFileUploaderFile"],
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] {
+    background-color: #102a46 !important;
+    color: #eaf4ff !important;
+    border-color: #56d6c2 !important;
+}
+[data-testid="stFileUploader"] button {
+    background-color: #1b4164 !important;
+    color: #ffffff !important;
+}
+[data-testid="stFileUploader"] p,
+[data-testid="stFileUploader"] span,
+[data-testid="stFileUploader"] small,
+[data-testid="stFileUploader"] label,
+[data-testid="stFileUploader"] [data-testid="stMarkdownContainer"] {
+    color: #dcecff !important;
+}
+
+</style>
 """, unsafe_allow_html=True)
 
 MAX_PACKETS = 10000
@@ -177,7 +200,7 @@ if st.session_state.page not in PAGES:
 st.markdown(
     """
     <div class="top-nav-wrap">
-        <div class="top-nav-brand">🛡️ AI-SOC <span style="color:#56d6c2;">THREAT ANALYZER</span></div>
+        <div class="top-nav-brand">🛡️ AI SOC <span style="color:#56d6c2;">THREAT ANALYZER</span></div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -349,7 +372,7 @@ def make_findings_pdf(summary, findings):
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=landscape(A4), rightMargin=28, leftMargin=28, topMargin=28, bottomMargin=28)
     styles = getSampleStyleSheet()
-    story = [Paragraph("AI-SOC Threat Analyzer — ML Findings", styles["Title"]),
+    story = [Paragraph("AI SOC Threat Analyzer — ML Findings", styles["Title"]),
              Spacer(1, 10), Paragraph("PCAP Summary", styles["Heading2"]),
              Paragraph(escape(summary).replace("\n", "<br/>"), styles["BodyText"]),
              Spacer(1, 12), Paragraph("ML Predictions", styles["Heading2"])]

@@ -92,6 +92,66 @@ hr { border-color:var(--border); }
 }
 .pill { display:inline-block; padding:6px 11px; border-radius:30px; background:rgba(86,214,194,.12); color:#8ce9dc; border:1px solid rgba(86,214,194,.25); font-size:12px; font-weight:700; }
 </style>
+
+/* Sidebar removed */
+[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {
+    display: none !important;
+}
+
+/* Permanent top navigation */
+.top-nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+.top-nav-brand {
+    color: #edf5ff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Dark blue upload area and readable uploaded-file details */
+div[data-testid="stFileUploader"] {
+    background: rgba(16,39,62,.78) !important;
+    border: 1px dashed rgba(86,214,194,.55) !important;
+    border-radius: 16px !important;
+    padding: 12px !important;
+}
+div[data-testid="stFileUploader"] section,
+div[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] {
+    background: #102a46 !important;
+    color: #edf5ff !important;
+    border: 1px dashed #56d6c2 !important;
+    border-radius: 12px !important;
+}
+div[data-testid="stFileUploader"] *,
+div[data-testid="stFileUploaderDropzone"] * {
+    color: #dcecff !important;
+}
+div[data-testid="stFileUploader"] button {
+    background: #1b4164 !important;
+    color: #ffffff !important;
+    border: 1px solid #56d6c2 !important;
+}
+[data-testid="stFileUploaderFile"],
+[data-testid="stFileUploaderFileName"],
+div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] {
+    background: #102a46 !important;
+    color: #dcecff !important;
+}
+div[data-testid="stFileUploader"] small,
+div[data-testid="stFileUploader"] span {
+    color: #c8ddf4 !important;
+}
+
 """, unsafe_allow_html=True)
 
 MAX_PACKETS = 10000
@@ -112,35 +172,34 @@ for key, value in defaults.items():
 if st.session_state.page not in PAGES:
     st.session_state.page = "Dashboard"
 
-with st.sidebar:
-    st.markdown(
-        "<div style='padding:8px 6px 24px;'>"
-        "<div style='font-size:34px;'>🛡️</div>"
-        "<div style='font-family:Space Grotesk;font-size:21px;font-weight:800;'>AI-SOC</div>"
-        "<div style='font-size:11px;letter-spacing:1.8px;color:#8ce9dc;font-weight:800;'>THREAT ANALYZER</div>"
-        "<div style='margin-top:18px;color:#91a9c2;font-size:12px;'>SECURITY WORKSPACE</div></div>",
-        unsafe_allow_html=True,
-    )
-    nav_labels = {
-        "Dashboard": "⌂   Dashboard",
-        "ML Findings": "◈   ML Findings",
-        "AI Analyst": "✳   AI Analyst",
-    }
-    for page in PAGES:
+
+# ----------------------------- TOP NAVIGATION -----------------------------
+st.markdown(
+    """
+    <div class="top-nav-wrap">
+        <div class="top-nav-brand">🛡️ AI-SOC <span style="color:#56d6c2;">THREAT ANALYZER</span></div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+nav1, nav2, nav3 = st.columns(3, gap="medium")
+for col, page, label in [
+    (nav1, "Dashboard", "⌂   DASHBOARD"),
+    (nav2, "ML Findings", "◈   ML FINDINGS"),
+    (nav3, "AI Analyst", "✳   AI ANALYST"),
+]:
+    with col:
         if st.button(
-            nav_labels[page],
-            key=f"nav_{page}",
+            label,
+            key=f"top_nav_{page.replace(' ', '_')}",
             type="primary" if st.session_state.page == page else "secondary",
             use_container_width=True,
         ):
             st.session_state.page = page
             st.rerun()
-    st.markdown(
-        "<div style='position:fixed;bottom:22px;color:#7891aa;font-size:11px;'>"
-        "NETWORK DEFENSE • LIVE WORKSPACE</div>",
-        unsafe_allow_html=True,
-    )
 
+st.markdown("---")
 
 @st.cache_resource
 def load_model():

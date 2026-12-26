@@ -336,6 +336,12 @@ elif st.session_state.page == "ML Findings":
         findings = st.session_state.predictions
         if findings is not None and not findings.empty:
             shown = findings.copy()
+
+            # Hide the Confidence column from ML Findings and the downloaded PDF.
+            # The original predictions DataFrame is kept unchanged because the
+            # Statistics page still uses confidence internally for its threat score.
+            shown = shown.drop(columns=["Confidence"], errors="ignore")
+
             shown["Severity"] = shown["ML prediction"].apply(severity)
             st.dataframe(shown, use_container_width=True)
             st.download_button("Download ML Findings as PDF",
